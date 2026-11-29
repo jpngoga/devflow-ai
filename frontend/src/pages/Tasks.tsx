@@ -42,6 +42,31 @@ const Tasks = () => {
   const [priorityFilter, setPriorityFilter] = useState("all");
   const [projectFilter, setProjectFilter] = useState("all");
 
+
+const filteredTasks = tasks.filter((task) => {
+  const matchesSearch =
+    task.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (task.description ?? "").toLowerCase().includes(searchTerm.toLowerCase());
+
+  const matchesStatus =
+    statusFilter === "all" || task.status === statusFilter;
+
+  const matchesPriority =
+    priorityFilter === "all" || task.priority === priorityFilter;
+
+  const matchesProject =
+    projectFilter === "all" ||
+    String(task.project_id) === projectFilter;
+
+  return (
+    matchesSearch &&
+    matchesStatus &&
+    matchesPriority &&
+    matchesProject
+  );
+});
+
+
   useEffect(() => {
     const loadTasks = async () => {
       try {
@@ -383,15 +408,63 @@ const Tasks = () => {
           </span>
         </div>
 
-        {tasks.length === 0 ? (
+<div className="task-filters">
+  <input
+    type="text"
+    placeholder="Search tasks..."
+    value={searchTerm}
+    onChange={(event) => setSearchTerm(event.target.value)}
+  />
+
+  <select
+    value={statusFilter}
+    onChange={(event) => setStatusFilter(event.target.value)}
+  >
+    <option value="all">All Statuses</option>
+    <option value="pending">Pending</option>
+    <option value="in_progress">In Progress</option>
+    <option value="completed">Completed</option>
+  </select>
+
+  <select
+    value={priorityFilter}
+    onChange={(event) => setPriorityFilter(event.target.value)}
+  >
+    <option value="all">All Priorities</option>
+    <option value="low">Low</option>
+    <option value="medium">Medium</option>
+    <option value="high">High</option>
+  </select>
+
+  <select
+    value={projectFilter}
+    onChange={(event) => setProjectFilter(event.target.value)}
+  >
+    <option value="all">All Projects</option>
+    {projects.map((project) => (
+      <option key={project.id} value={String(project.id)}>
+        {project.name}
+      </option>
+    ))}
+  </select>
+</div>
+
+
+        {filteredTasks.length === 0 ? (
           <div className="dashboard-panel empty-state">
             <span>✓</span>
-            <h3>No tasks yet</h3>
-            <p>Create your first task to start organizing your work.</p>
+            <h3>
+  {tasks.length === 0 ? "No tasks yet" : "No matching tasks"}
+</h3>
+<p>
+  {tasks.length === 0
+    ? "Create your first task to start organizing your work."
+    : "Try changing your search or filters."}
+</p>
           </div>
         ) : (
           <div className="tasks-grid">
-            {tasks.map((task) => {
+            {filteredTasks.map((task) => {
               const project = projects.find(
                 (item) => item.id === task.project_id
               );

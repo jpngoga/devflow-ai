@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     APP_VERSION: str = "1.0.0"
     APP_DESCRIPTION: str = "An AI-powered developer productivity platform."
     ENVIRONMENT: str = "development"
+    CORS_ORIGINS: str = "http://localhost:5173"
 
     # PostgreSQL connection settings
     POSTGRES_USER: str = "devflow_user"
