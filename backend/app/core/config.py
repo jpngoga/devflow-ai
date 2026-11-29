@@ -11,7 +11,7 @@ class Settings(BaseSettings):
 
     # PostgreSQL connection settings
     POSTGRES_USER: str = "devflow_user"
-    POSTGRES_PASSWORD: str
+    POSTGRES_PASSWORD: str | None = None
     POSTGRES_DB: str = "devflow_db"
     POSTGRES_HOST: str = "localhost"
     POSTGRES_PORT: int = 5433
