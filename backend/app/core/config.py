@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     POSTGRES_DB: str = "devflow_db"
     POSTGRES_HOST: str = "localhost"
     POSTGRES_PORT: int = 5433
+    DATABASE_URL: str | None = None
 
         # JWT authentication settings
     JWT_SECRET_KEY: str
