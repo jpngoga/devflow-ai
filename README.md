@@ -245,7 +245,7 @@ When running the FastAPI backend locally, the interactive API documentation is g
 
 
 http://localhost:8000/docs
-```
+
 
 The alternative API documentation interface is generally available at:
 
@@ -310,9 +310,9 @@ git clone https://github.com/jpngoga/devflow-ai.git
 
 Navigate into the project:
 
-```bash
+
 cd devflow-ai
-```
+
 
 ### 2. Configure Environment Variables
 
