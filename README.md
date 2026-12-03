@@ -46,6 +46,24 @@ The platform is built around three core areas:
 
 The application is structured to support further development of AI-assisted productivity features.
 
+## Application Screenshots
+
+The screenshots below provide a visual overview of the current DevFlow AI interface.
+
+### Login
+![DevFlow AI login screen](Devflow-ai%20login.png)
+
+### Dashboard
+![DevFlow AI dashboard](Deflow-ai%20darshboard.png)
+
+### Project Workspace
+![DevFlow AI project workspace](Devflow-project%20workspace.png)
+
+### Task Workspace
+![DevFlow AI task workspace](Deflow-ai%20Task%20workspace.png)
+
+---
+
 ## Key Features
 
 ### 1. User Authentication
