@@ -155,7 +155,27 @@ It uses Vite for development and production builds, React Router for client-side
 | Repository Hosting | GitHub |
 
 ---
+## Application Screenshots
 
+### 1. Login Interface
+Description of the login experience.
+
+![Login](Devflow-ai%20login.png)
+
+### 2. Dashboard
+Description of the dashboard.
+
+![Dashboard](Deflow-ai%20darshboard.png)
+
+### 3. Project Workspace
+Description of project management.
+
+![Project Workspace](Devflow-project%20workspace.png)
+
+### 4. Task Workspace
+Description of task management.
+
+![Task Workspace](Deflow-ai%20Task%20workspace.png)
 ## System Architecture
 
 DevFlow AI follows a full-stack client-server architecture.
