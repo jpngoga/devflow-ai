@@ -30,7 +30,7 @@ services:
       POSTGRES_PORT: 5432
       CORS_ORIGINS: ${CORS_ORIGINS}
     ports:
-      - "8000:8000"
+      - "8001:8000"
     depends_on:
       db:
         condition: service_healthy
