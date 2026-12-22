@@ -13,6 +13,8 @@ import {
 import type { TaskCreate } from "../api/tasks";
 import type { Project } from "../types/project";
 import type { Task } from "../types/task";
+import "./Tasks.css";
+
 
 const Tasks = () => {
   const [projects, setProjects] = useState<Project[]>([]);
@@ -38,7 +40,9 @@ const Tasks = () => {
 
   // Task search and filtering
   const [searchTerm, setSearchTerm] = useState("");
-  const [statusFilter, setStatusFilter] = useState("all");
+type StatusFilter = "all" | "pending" | "in_progress" | "completed";
+
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [priorityFilter, setPriorityFilter] = useState("all");
   const [projectFilter, setProjectFilter] = useState("all");
 
@@ -408,17 +412,22 @@ const filteredTasks = tasks.filter((task) => {
           </span>
         </div>
 
+
 <div className="task-filters">
   <input
     type="text"
+    className="task-search-input"
     placeholder="Search tasks..."
     value={searchTerm}
     onChange={(event) => setSearchTerm(event.target.value)}
   />
 
   <select
+    className="status-filter"
     value={statusFilter}
-    onChange={(event) => setStatusFilter(event.target.value)}
+    onChange={(event) =>
+      setStatusFilter(event.target.value as StatusFilter)
+    }
   >
     <option value="all">All Statuses</option>
     <option value="pending">Pending</option>
@@ -427,6 +436,7 @@ const filteredTasks = tasks.filter((task) => {
   </select>
 
   <select
+    className="status-filter"
     value={priorityFilter}
     onChange={(event) => setPriorityFilter(event.target.value)}
   >
@@ -437,6 +447,7 @@ const filteredTasks = tasks.filter((task) => {
   </select>
 
   <select
+    className="status-filter"
     value={projectFilter}
     onChange={(event) => setProjectFilter(event.target.value)}
   >
@@ -448,6 +459,7 @@ const filteredTasks = tasks.filter((task) => {
     ))}
   </select>
 </div>
+
 
 
         {filteredTasks.length === 0 ? (
